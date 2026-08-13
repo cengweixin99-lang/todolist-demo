@@ -1,0 +1,40 @@
+let todos = [];
+export function getTodos() {
+    return todos;
+}
+export function addTodo(todo) {
+    todos.push(todo);
+}
+// Partial，将一个类型中所有的属性都变成可选的
+export function updateTodo(id, updates) {
+    const todo = todos.find((t) => t.id === id);
+    if (!todo)
+        return undefined;
+    if (updates.text !== undefined)
+        todo.text = updates.text;
+    if (updates.completed !== undefined)
+        todo.completed = updates.completed;
+    return todo;
+}
+export function deleteTodo(id) {
+    todos = todos.filter((t) => t.id !== id);
+}
+export function clearCompletedTodos() {
+    todos = todos.filter((t) => !t.completed);
+    return todos;
+}
+export function toggleAllTodos(completed) {
+    todos.forEach((todo) => {
+        todo.completed = completed;
+    });
+    return todos;
+}
+export function reorderTodos(dragId, dropId) {
+    const dragIndex = todos.findIndex((t) => t.id === dragId);
+    const dropIndex = todos.findIndex((t) => t.id === dropId);
+    if (dragIndex === -1 || dropIndex === -1)
+        return undefined;
+    const [removed] = todos.splice(dragIndex, 1);
+    todos.splice(dropIndex, 0, removed);
+    return todos;
+}
